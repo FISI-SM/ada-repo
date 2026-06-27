@@ -1,0 +1,2 @@
+#include <bits/stdc++.h>
+using namespace std; struct Node{int key; Node*l=nullptr,*r=nullptr,*p=nullptr;}; Node* search(Node*x,int k){while(x&&x->key!=k)x=k<x->key?x->l:x->r; return x;} Node* minimum(Node*x){while(x&&x->l)x=x->l; return x;} void insert(Node*&root,int k){Node*z=new Node{k},*y=nullptr,*x=root; while(x){y=x; x=k<x->key?x->l:x->r;} z->p=y; if(!y)root=z; else if(k<y->key)y->l=z; else y->r=z;} void inorder(Node*x){if(x){inorder(x->l); cout<<x->key<<' '; inorder(x->r);}} int main(){Node*r=nullptr; for(int x:{5,3,7,2,4})insert(r,x); inorder(r);}

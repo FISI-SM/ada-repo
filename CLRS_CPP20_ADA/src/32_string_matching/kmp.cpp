@@ -1,0 +1,2 @@
+#include <bits/stdc++.h>
+using namespace std; vector<int> prefix(const string&p){vector<int>pi(p.size()); for(int i=1;i<p.size();i++){int j=pi[i-1]; while(j&&p[i]!=p[j])j=pi[j-1]; if(p[i]==p[j])j++; pi[i]=j;} return pi;} vector<int> kmp(const string&t,const string&p){auto pi=prefix(p); vector<int>ans; for(int i=0,j=0;i<t.size();i++){while(j&&t[i]!=p[j])j=pi[j-1]; if(t[i]==p[j])j++; if(j==p.size()){ans.push_back(i-j+1); j=pi[j-1];}} return ans;} int main(){auto v=kmp("abababa","aba"); for(int x:v)cout<<x<<' ';}

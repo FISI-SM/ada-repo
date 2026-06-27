@@ -1,0 +1,2 @@
+#include <bits/stdc++.h>
+using namespace std; vector<long long>dijkstra(const vector<vector<pair<int,int>>>&g,int s){const long long INF=4e18; vector<long long>d(g.size(),INF); priority_queue<pair<long long,int>,vector<pair<long long,int>>,greater<>>pq; d[s]=0;pq.push({0,s}); while(!pq.empty()){auto [du,u]=pq.top();pq.pop(); if(du!=d[u])continue; for(auto [v,w]:g[u])if(d[u]+w<d[v]){d[v]=d[u]+w;pq.push({d[v],v});}} return d;} int main(){vector<vector<pair<int,int>>>g(3); g[0]={{1,4},{2,1}}; g[2]={{1,2}}; auto d=dijkstra(g,0); for(auto x:d)cout<<x<<' ';}

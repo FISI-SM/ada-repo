@@ -1,0 +1,2 @@
+#include <bits/stdc++.h>
+using namespace std; struct Node{char c; int f; Node*l,*r;}; struct Cmp{bool operator()(Node*a,Node*b){return a->f>b->f;}}; void codes(Node*x,string s){if(!x)return; if(!x->l&&!x->r)cout<<x->c<<":"<<s<<"\n"; codes(x->l,s+"0"); codes(x->r,s+"1");} int main(){priority_queue<Node*,vector<Node*>,Cmp>q; for(auto [c,f]:vector<pair<char,int>>{{'a',45},{'b',13},{'c',12},{'d',16},{'e',9},{'f',5}})q.push(new Node{c,f,nullptr,nullptr}); while(q.size()>1){auto x=q.top();q.pop();auto y=q.top();q.pop();q.push(new Node{'#',x->f+y->f,x,y});} codes(q.top(),"");}

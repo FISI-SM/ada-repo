@@ -1,0 +1,2 @@
+#include <bits/stdc++.h>
+using namespace std; struct OA{const int EMPTY=INT_MIN,DEL=INT_MAX; vector<int>t; OA(int m):t(m,EMPTY){} int probe(int k,int i){return (k+i)%t.size();} bool insert(int k){for(int i=0;i<(int)t.size();i++){int j=probe(k,i); if(t[j]==EMPTY||t[j]==DEL){t[j]=k; return true;}} return false;} int search(int k){for(int i=0;i<(int)t.size();i++){int j=probe(k,i); if(t[j]==EMPTY)return -1; if(t[j]==k)return j;} return -1;} }; int main(){OA h(11); h.insert(22); h.insert(1); cout<<h.search(22);}

@@ -1,0 +1,2 @@
+#include <bits/stdc++.h>
+using namespace std; long long inv(long long a,long long m){long long b=m,u=1,v=0; while(b){long long t=a/b; a-=t*b; swap(a,b); u-=t*v; swap(u,v);} return (u%m+m)%m;} long long crt(vector<long long>a,vector<long long>m){long long M=1,ans=0; for(auto x:m)M*=x; for(int i=0;i<a.size();i++){long long Mi=M/m[i]; ans=(ans+a[i]*Mi%M*inv(Mi,m[i]))%M;} return ans;} int main(){cout<<crt({2,3,2},{3,5,7});}

@@ -1,0 +1,2 @@
+#include <bits/stdc++.h>
+using namespace std; struct E{int u,v,w;}; bool bellman(int n,vector<E>&e,int s,vector<long long>&d){d.assign(n,LLONG_MAX/4); d[s]=0; for(int i=1;i<n;i++)for(auto&x:e)if(d[x.u]+x.w<d[x.v])d[x.v]=d[x.u]+x.w; for(auto&x:e)if(d[x.u]+x.w<d[x.v])return false; return true;} int main(){vector<E>e={{0,1,6},{0,2,7},{1,2,8},{1,3,5},{1,4,-4},{2,3,-3},{2,4,9},{3,1,-2},{4,3,7}}; vector<long long>d; cout<<bellman(5,e,0,d)<<"\n"; for(auto x:d)cout<<x<<' ';}

@@ -1,0 +1,2 @@
+#include <bits/stdc++.h>
+using namespace std; void parallel_merge_sort(vector<int>&a){ if(a.size()<10000){sort(a.begin(),a.end()); return;} auto mid=a.begin()+a.size()/2; vector<int>L(a.begin(),mid),R(mid,a.end()); auto fut=async(launch::async,[&]{parallel_merge_sort(L);}); parallel_merge_sort(R); fut.get(); merge(L.begin(),L.end(),R.begin(),R.end(),a.begin()); } int main(){vector<int>a={5,1,9,2,7,3}; parallel_merge_sort(a); for(int x:a)cout<<x<<' ';}

@@ -1,0 +1,2 @@
+#include <bits/stdc++.h>
+using namespace std; void radix_sort(vector<int>&a){int mx=*max_element(a.begin(),a.end()); for(int exp=1;mx/exp>0;exp*=10){vector<int>out(a.size()),cnt(10); for(int x:a)cnt[(x/exp)%10]++; partial_sum(cnt.begin(),cnt.end(),cnt.begin()); for(int i=a.size()-1;i>=0;i--) out[--cnt[(a[i]/exp)%10]]=a[i]; a=out;}} int main(){vector<int>a={329,457,657,839,436,720,355}; radix_sort(a); for(int x:a)cout<<x<<' ';}

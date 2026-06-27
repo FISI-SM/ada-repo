@@ -1,0 +1,2 @@
+#include <bits/stdc++.h>
+using namespace std; struct HashTable{vector<list<int>>t; HashTable(int m):t(m){} int h(int k){return ((k%t.size())+t.size())%t.size();} void insert(int k){t[h(k)].push_front(k);} bool search(int k){auto &L=t[h(k)]; return find(L.begin(),L.end(),k)!=L.end();} void erase(int k){t[h(k)].remove(k);} }; int main(){HashTable H(7); H.insert(10); H.insert(17); cout<<H.search(17);}
