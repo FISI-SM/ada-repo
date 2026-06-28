@@ -46,13 +46,9 @@ docs/
   index_master.csv
 ```
 
-## Compilar
+## Cómo ejecutar
 
-```bash
-cmake -S . -B build
-cmake --build build
-./build/ada_demo
-```
+Consulta [GUIDE.md](GUIDE.md) para instrucciones completas en Mac y Windows.
 
 ## Sugerencia docente
 
