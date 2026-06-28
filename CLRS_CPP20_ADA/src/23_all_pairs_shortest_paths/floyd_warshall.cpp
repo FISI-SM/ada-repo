@@ -1,2 +1,24 @@
+// Floyd-Warshall — Calcula todos los caminos mínimos entre pares de vértices con DP de triple bucle.
+// Complejidad: O(V³) — triple bucle sobre todos los vértices; O(V²) espacio.
 #include <bits/stdc++.h>
-using namespace std; int main(){const long long INF=1e15; vector<vector<long long>>d={{0,3,8,INF,-4},{INF,0,INF,1,7},{INF,4,0,INF,INF},{2,INF,-5,0,INF},{INF,INF,INF,6,0}}; int n=d.size(); for(int k=0;k<n;k++)for(int i=0;i<n;i++)for(int j=0;j<n;j++)d[i][j]=min(d[i][j],d[i][k]+d[k][j]); for(auto&r:d){for(auto x:r)cout<<(x>=INF/2?999:x)<<' ';cout<<'\n';}}
+using namespace std;
+
+void floyd_warshall(vector<vector<int>>& dist, int V) {
+    for (int k = 0; k < V; k++) {
+        for (int i = 0; i < V; i++) {
+            for (int j = 0; j < V; j++) {
+                if (dist[i][k] < 1e9 && dist[k][j] < 1e9) {
+                    dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]);
+                }
+            }
+        }
+    }
+}
+
+int main() {
+    const int INF = 1e9;
+    int V = 4;
+    vector<vector<int>> dist = {{0,3,INF,7},{8,0,2,INF},{5,INF,0,1},{2,INF,INF,0}};
+    floyd_warshall(dist, V);
+    for (int i = 0; i < V; i++) { for (int j = 0; j < V; j++) { if (dist[i][j]==INF) cout << "INF "; else cout << dist[i][j] << " "; } cout << "\n"; }
+}
